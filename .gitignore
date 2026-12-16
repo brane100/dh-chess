@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Large data and trained artifacts: reproducible from the pipeline, never committed
+datasets/
+models/
+*.pgn
+*.pgn.zst
+*.parquet
+*.npy
+*.npz
+
+# OS noise
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
