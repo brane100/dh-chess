@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dh-chess"
+version = "0.1.0"
+description = "Hybrid Atomic-chess engine: alpha-beta search with a compiled LightGBM position evaluator."
+readme = "README.md"
+# Upper bound: the llvmlite version lleaves needs (<0.45) ships wheels for 3.11-3.13 only.
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "chess>=1.10",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+ml = [
+    "lightgbm>=4.3",
+    "scikit-learn>=1.4",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "zstandard>=0.22",
+]
+# lleaves compiles LightGBM models to native code via LLVM. Linux/macOS only,
+# so the marker skips it on native Windows instead of failing the install.
+# llvmlite >= 0.45 removed the legacy PassManagerBuilder that lleaves 1.3.0 calls
+# during compile(); the upper bound keeps compilation working (verified 2026-12).
+compile = [
+    "lleaves>=1.2; sys_platform != 'win32'",
+    "llvmlite>=0.42,<0.45; sys_platform != 'win32'",
+]
+ui = [
+    "streamlit>=1.35",
+]
+dev = [
+    "pytest>=8.0",
+    "py-spy>=0.3.14",
+    "ruff>=0.5",
+]
+all = ["dh-chess[ml,compile,ui,dev]"]
+
+[tool.setuptools.packages.find]
+include = ["dhchess*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
