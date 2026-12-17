@@ -33,12 +33,17 @@ compile = [
 ui = [
     "streamlit>=1.35",
 ]
+all = ["dh-chess[ml,compile,ui]"]
+
+# Development tools are a dependency group, not an extra: uv installs the `dev`
+# group by default, so `uv run pytest` works and `uv sync` never removes them.
+# pip users: `pip install --group dev` (pip >= 25.1).
+[dependency-groups]
 dev = [
     "pytest>=8.0",
     "py-spy>=0.3.14",
     "ruff>=0.5",
 ]
-all = ["dh-chess[ml,compile,ui,dev]"]
 
 [tool.setuptools.packages.find]
 include = ["dhchess*"]

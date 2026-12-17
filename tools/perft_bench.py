@@ -8,6 +8,7 @@ one legal-move generation at the parent plus one push/pop pair.
 Usage:
     python tools/perft_bench.py --depth 3
 """
+
 from __future__ import annotations
 
 import argparse
