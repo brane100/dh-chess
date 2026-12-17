@@ -7,6 +7,7 @@ They check the assumptions the plan rests on before any engine code exists:
   and its raw margin is the logit the search will use as the evaluation.
 * lleaves compiles that model and reproduces LightGBM's predictions.
 """
+
 from __future__ import annotations
 
 import sys

@@ -4,22 +4,22 @@ A hybrid engine for **Atomic chess**. It combines negamax alpha-beta search (ite
 
 The project tests one claim: **at equal time per move, the learned evaluator beats a hand-crafted one.**
 
-Status: Phase 0, environment and project skeleton.
+Status: Phase 1, baseline engine: alpha-beta search with a material-count evaluator.
 
 ## Requirements
 
 - Python 3.11–3.13. The llvmlite version lleaves needs (<0.45) has no wheels for 3.14.
-- Linux or macOS. On Windows, use **WSL2 with Ubuntu 24.04** (ships Python 3.12), because lleaves does not support native Windows.
+- [uv](https://docs.astral.sh/uv/) for the environment and the lockfile (`uv.lock`).
+- Phases 1–4 run on native Windows, Linux or macOS. Compiling the model with lleaves (Phase 5) needs Linux or macOS; on Windows, use **WSL2 with Ubuntu 24.04** for that step.
 
 ## Setup
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e ".[all]"
-pip freeze --exclude-editable > requirements.lock
+uv sync                  # core dependencies + the dev group (pytest, ruff, py-spy)
+uv sync --extra ml       # add the data/training stack when Phase 3 starts
 ```
+
+`uv run <command>` runs inside the project environment, so there is no venv to activate.
 
 Dependency groups in `pyproject.toml`:
 
@@ -29,13 +29,24 @@ Dependency groups in `pyproject.toml`:
 | `ml` | `lightgbm`, `scikit-learn`, `pandas`, `pyarrow`, `zstandard` | Phase 3 (data) |
 | `compile` | `lleaves` | Phase 5 (model compile) |
 | `ui` | `streamlit` | Phase 7 (UI) |
-| `dev` | `pytest`, `py-spy`, `ruff` | now |
+
+Development tools (`pytest`, `py-spy`, `ruff`) are the `dev` entry under `[dependency-groups]`, which uv installs by default.
 
 ## Verify
 
 ```bash
-pytest                                # environment smoke tests
-python tools/perft_bench.py --depth 3 # move-generation ceiling
+uv run pytest                                  # environment + search tests
+uv run ruff check . && uv run ruff format --check .
+uv run python tools/perft_bench.py --depth 3   # move-generation ceiling
+uv run python tools/search_bench.py --depth 4 --configs full no-tt no-ordering bare
+```
+
+## Use
+
+```bash
+uv run python -m dhchess.engine --movetime 2000            # analyse the starting position
+uv run python -m dhchess.engine --fen "<FEN>" --depth 5    # analyse a position
+uv run python tools/play.py --movetime 2000                # play against the engine
 ```
 
 ## Layout
@@ -58,6 +69,8 @@ dh-chess/
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput
+    search_bench.py       Phase 1: search ablation (TT / move ordering on and off)
+    play.py               Phase 1: play against the engine in the terminal
     eval_bench.py         Phase 4: feature + model latency
     match.py              Phase 2: engine vs engine runner, Elo with confidence interval
   app/                    Phase 7: Streamlit UI
@@ -68,14 +81,27 @@ dh-chess/
 
 ## Benchmarks
 
-Measured on the development machine. Fill in after running the commands above.
+Measured on the development machine (Windows 11, Python 3.13, python-chess 2.0).
 
 | Benchmark | Result |
 |---|---|
-| perft kiwipete d=3, leaves/s | |
+| perft startpos d=3, leaves/s | 32,098 |
+| perft kiwipete d=3, leaves/s | 30,279 |
+| Search, starting position d=5 | 45,798 nodes, 4.25 s |
 | Feature extraction, median µs | |
 | Model single-row predict, median µs | |
 | Total per-leaf eval, median µs | |
+
+### Search ablation (`search_bench.py --depth 4`, 5 positions)
+
+| Config | Nodes | Time |
+|---|---|---|
+| full | 37,956 | 2.41 s |
+| no-tt | 41,836 | 2.59 s |
+| no-ordering | 1,220,072 | 87.41 s |
+| bare (no TT, no ordering) | 1,598,715 | 132.10 s |
+
+Move ordering cuts the work about 32x; the transposition table saves about 10% at this depth.
 
 ## License
 
