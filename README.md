@@ -4,7 +4,7 @@ A hybrid engine for **Atomic chess**. It combines negamax alpha-beta search (ite
 
 The project tests one claim: **at equal time per move, the learned evaluator beats a hand-crafted one.**
 
-Status: Phase 1, baseline engine: alpha-beta search with a material-count evaluator.
+Status: Phase 2, match runner with Elo statistics and a hand-written heuristic evaluator (baseline v2).
 
 ## Requirements
 
@@ -60,10 +60,13 @@ dh-chess/
     board.py              Phase 1: AtomicBoard helpers, transposition key, terminal detection
     search.py             Phase 1: negamax alpha-beta, ID, TT, quiescence, move ordering
     engine.py             Phase 1: time management, best_move()
+    stats.py              Phase 2: Elo, 95% confidence interval, LOS
+    match.py              Phase 2: engine vs engine runner (python -m dhchess.match)
     features.py           Phase 4: board -> float32 feature vector
     eval/
       base.py             Phase 1: Evaluator protocol
       material.py         Phase 1: hand-crafted baseline
+      heuristic.py        Phase 2: baseline v2, material + mobility + king safety
       ml.py               Phase 6: LightGBM / lleaves evaluator + eval cache
   data/                   Phase 3-4: PGN -> positions -> feature matrices
   train/                  Phase 5: training and model compilation
@@ -72,7 +75,6 @@ dh-chess/
     search_bench.py       Phase 1: search ablation (TT / move ordering on and off)
     play.py               Phase 1: play against the engine in the terminal
     eval_bench.py         Phase 4: feature + model latency
-    match.py              Phase 2: engine vs engine runner, Elo with confidence interval
   app/                    Phase 7: Streamlit UI
   tests/                  pytest suite
   datasets/               raw PGN, parquet, .npy (git-ignored)
@@ -102,6 +104,13 @@ Measured on the development machine (Windows 11, Python 3.13, python-chess 2.0).
 | bare (no TT, no ordering) | 1,598,715 | 132.10 s |
 
 Move ordering cuts the work about 32x; the transposition table saves about 10% at this depth.
+
+## Match results
+
+| Date | A vs B | ms/move | Games | +W =D -L | Score | Elo [95% CI] |
+|---|---|---|---|---|---|---|
+| 2026-12-22 | material vs random | 100 | 20 | +20 =0 -0 | 100% | +inf |
+| 2026-12-22 | heuristic vs material | 100 | 100 | +84 =5 -11 | 86.5% | +323 [+243, +445] |
 
 ## License
 

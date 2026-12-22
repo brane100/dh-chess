@@ -242,7 +242,7 @@ def run_match(
 
 # ---------------------------------------------------------------- command line
 
-PLAYER_KINDS = ("material", "random")
+PLAYER_KINDS = ("heuristic", "material", "random")
 
 
 def make_player(kind: str, limits: SearchLimits, seed: int) -> Player:
@@ -252,6 +252,10 @@ def make_player(kind: str, limits: SearchLimits, seed: int) -> Player:
         from dhchess.eval.material import MaterialEvaluator
 
         return EnginePlayer(Engine(MaterialEvaluator()), limits)
+    if kind == "heuristic":
+        from dhchess.eval.heuristic import HeuristicEvaluator
+
+        return EnginePlayer(Engine(HeuristicEvaluator()), limits)
 
     raise ValueError(f"unknown player kind {kind!r}")
 
