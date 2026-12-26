@@ -68,7 +68,9 @@ dh-chess/
       material.py         Phase 1: hand-crafted baseline
       heuristic.py        Phase 2: baseline v2, material + mobility + king safety
       ml.py               Phase 6: LightGBM / lleaves evaluator + eval cache
-  data/                   Phase 3-4: PGN -> positions -> feature matrices
+    dataset/
+      pgn_reader.py       Phase 3: stream games from .pgn and .pgn.zst
+  matrices
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput

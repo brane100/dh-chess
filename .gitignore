@@ -21,6 +21,7 @@ models/
 *.parquet
 *.npy
 *.npz
+!tests/fixtures/*.pgn
 
 # OS noise
 .DS_Store
