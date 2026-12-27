@@ -70,7 +70,6 @@ dh-chess/
       ml.py               Phase 6: LightGBM / lleaves evaluator + eval cache
     dataset/
       pgn_reader.py       Phase 3: stream games from .pgn and .pgn.zst
-  matrices
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput
