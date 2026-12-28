@@ -1,10 +1,10 @@
-# DH-Chess
+# DH-Chess <img src="assets/explosion.svg" width="32" alt="in progress">
 
 A hybrid engine for **Atomic chess**. It combines negamax alpha-beta search (iterative deepening, transposition table, quiescence) with a LightGBM position evaluator trained on Lichess Atomic games and compiled to native code with lleaves (LLVM).
 
 The project tests one claim: **at equal time per move, the learned evaluator beats a hand-crafted one.**
 
-Status: Phase 3, building the training dataset from Lichess Atomic games. <img src="assets/explosion.svg" width="32" alt="in progress">
+Status: Phase 3, building the training dataset from Lichess Atomic games. 
 
 ## Requirements
 
