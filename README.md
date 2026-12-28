@@ -4,7 +4,7 @@ A hybrid engine for **Atomic chess**. It combines negamax alpha-beta search (ite
 
 The project tests one claim: **at equal time per move, the learned evaluator beats a hand-crafted one.**
 
-Status: Phase 3, building the training dataset from Lichess Atomic games. 
+Status: Phase 3, building the training dataset from Lichess Atomic games. <img src="assets/explosion.svg" width="32" alt="in progress">
 
 ## Requirements
 
