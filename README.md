@@ -72,6 +72,7 @@ dh-chess/
       pgn_reader.py       Phase 3: stream games from .pgn and .pgn.zst
       filters.py          Phase 3: which games are good enough to learn from
       header_stats.py     Phase 3: header counts and the filter yield grid
+      positions.py        Phase 3: replay games, sample and label positions
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput
