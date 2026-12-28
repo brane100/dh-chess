@@ -9,7 +9,7 @@ import chess
 MATE_EVAL_CP = 10_000
 
 @dataclass(frozen=True)
-class PositionConfig:
+class PositionRecord:
     game_id: str
     ply: int
     fen: str
@@ -17,10 +17,12 @@ class PositionConfig:
     white_elo: int
     black_elo: int
     eval_cp: int | None
+@dataclass(frozen=True)
 class SamplingConfig:
     skip_plies: int = 8
     positions_per_game: int = 8
     skip_king_danger: bool = True
+
 
 def parse_eval_comment(comment: str) -> int | None:
     if "[%eval " in comment:
