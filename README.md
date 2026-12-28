@@ -4,7 +4,7 @@ A hybrid engine for **Atomic chess**. It combines negamax alpha-beta search (ite
 
 The project tests one claim: **at equal time per move, the learned evaluator beats a hand-crafted one.**
 
-Status: Phase 2, match runner with Elo statistics and a hand-written heuristic evaluator (baseline v2).
+Status: Phase 3, building the training dataset from Lichess Atomic games. 
 
 ## Requirements
 
@@ -71,6 +71,7 @@ dh-chess/
     dataset/
       pgn_reader.py       Phase 3: stream games from .pgn and .pgn.zst
       filters.py          Phase 3: which games are good enough to learn from
+      header_stats.py     Phase 3: header counts and the filter yield grid
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput
@@ -106,6 +107,22 @@ Measured on the development machine (Windows 11, Python 3.13, python-chess 2.0).
 | bare (no TT, no ordering) | 1,598,715 | 132.10 s |
 
 Move ordering cuts the work about 32x; the transposition table saves about 10% at this depth.
+
+## Data decisions
+
+Games kept from November 2026 (348,662 games in total):
+
+| min_elo | base ≥ 60 s | base ≥ 180 s |
+|---|---|---|
+| 1400 | 113,304 | 73,175 |
+| 1500 | 86,850 | 55,127 |
+| 1600 | 55,755 | 33,480 |
+| 1700 | 37,318 | 21,983 |
+| 1800 | 23,263 | 12,867 |
+| 1900 | 12,570 | 6,359 |
+| 2000 | 6,022 | 3,157 |
+
+I chose min_elo = 1500 and base ≥ 180 s because I needed the highest mininum elo for at least 50,000 games.
 
 ## Match results
 
