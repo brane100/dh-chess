@@ -36,7 +36,7 @@ class SamplingConfig:
 def parse_eval_comment(comment: str) -> int | None:
     if "[%eval " in comment:
         if "#-" in comment:
-            return -1 * MATE_EVAL_CP
+            return -MATE_EVAL_CP
         if "#" in comment:
             return MATE_EVAL_CP
         return round(float(comment.split("[%eval ")[1].split("]")[0]) * 100)
@@ -60,6 +60,8 @@ def iter_game_positions(
             yield positions_from_game(game, sampling)
         else:
             yield None
+
+
 class FilteredGameBuilder(chess.pgn.GameBuilder):
     """Builds a game, but skips the moves if the headers don't pass the filter."""
 
@@ -71,6 +73,7 @@ class FilteredGameBuilder(chess.pgn.GameBuilder):
         if not passes_filter(self.game.headers, self.filters):
             return chess.pgn.SKIP
         return None
+
 
 def positions_from_game(game: chess.pgn.Game, sampling: SamplingConfig) -> list[PositionRecord]:
     board = game.board()
