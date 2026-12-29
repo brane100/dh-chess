@@ -73,6 +73,7 @@ dh-chess/
       filters.py          Phase 3: which games are good enough to learn from
       header_stats.py     Phase 3: header counts and the filter yield grid
       positions.py        Phase 3: replay games, sample and label positions
+      build.py            Phase 3: write the training positions to Parquet
   train/                  Phase 5: training and model compilation
   tools/
     perft_bench.py        move-generation throughput
