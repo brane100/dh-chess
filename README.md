@@ -125,7 +125,31 @@ Games kept from November 2026 (348,662 games in total):
 | 1900 | 12,570 | 6,359 |
 | 2000 | 6,022 | 3,157 |
 
-I chose min_elo = 1500 and base ≥ 180 s because I needed the highest mininum elo for at least 50,000 games.
+I first chose min_elo = 1500 and base ≥ 180 s, the highest rating in this grid that still keeps at least 50,000 games from November. Stronger players blunder less, so the result of a game says more about its positions. Very fast games are left out for the same reason.
+
+Over all three months, 1500 gave only 945,860 positions, and I needed at least 1,000,000. So I compared lower limits:
+
+| min_elo | Positions | Games | Median rating of the weaker player |
+|---|---|---|---|
+| 1400 | 1,191,941 | 171,112 | 1625 |
+| 1450 | 1,074,820 | 152,827 | 1652 |
+| **1475** | **1,012,639** | **143,160** | **1668** |
+| 1485 | 986,511 | 139,081 | 1675 |
+| 1500 | 945,860 | 132,848 | 1685 |
+
+I chose min_elo = 1475: of the limits I compared, it is the highest that still gives at least 1,000,000 positions. The cost is a median rating of 1668 instead of 1685.
+
+The final training set (September to November 2026, up to 8 positions per game):
+
+| Training set | Value |
+|---|---|
+| Positions | 1,012,639 |
+| Games | 143,160 |
+| Win / draw / loss for the side to move | 54.1% / 4.8% / 41.1% |
+| Positions with a Lichess eval | 14.0% |
+| Games in both splits | 0 |
+
+Wins are more common than losses mainly because positions where the side to move has its king in danger are skipped, and those are mostly lost.
 
 ## Match results
 

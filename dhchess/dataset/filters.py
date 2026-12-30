@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class FilterConfig:
-    min_elo: int = 1500
+    min_elo: int = 1475
     min_base_seconds: int = 180
     allowed_terminations: frozenset[str] = frozenset({"Normal"})
 
